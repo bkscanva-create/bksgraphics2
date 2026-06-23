@@ -1,0 +1,323 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.umb-header{background:#006400;color:#fff;border-radius:var(--border-radius-lg);padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.umb-logo{width:52px;height:52px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.umb-logo span{font-size:11px;font-weight:500;color:#006400;text-align:center;line-height:1.2}
+.umb-header h1{font-size:17px;font-weight:500;color:#fff;margin-bottom:4px}
+.umb-header p{font-size:12px;color:rgba(255,255,255,0.8)}
+.tab-bar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:8px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:13px;cursor:pointer;color:var(--color-text-secondary);transition:all .15s}
+.tab.active{background:#006400;color:#fff;border-color:#006400}
+.tab:hover:not(.active){background:var(--color-background-primary)}
+.panel{display:none}
+.panel.active{display:block}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.metric-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px;text-align:center}
+.metric-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.metric-val{font-size:24px;font-weight:500;color:#006400}
+.metric-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.section-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.chart-wrap{position:relative;width:100%;margin-bottom:20px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:12px;color:var(--color-text-secondary)}
+.legend-item{display:flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.top5-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.top5-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px}
+.top5-card-title{font-size:12px;font-weight:500;color:#fff;background:#006400;border-radius:var(--border-radius-md);padding:5px 10px;margin-bottom:10px}
+.top5-item{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.top5-item:last-child{border-bottom:none}
+.top5-rank{font-size:11px;font-weight:500;color:#006400;min-width:18px}
+.top5-name{font-size:11px;color:var(--color-text-primary);flex:1;line-height:1.3}
+.top5-count{font-size:11px;font-weight:500;color:#1565c0;background:#e3f2fd;padding:2px 6px;border-radius:10px}
+.status-bar{display:flex;border-radius:var(--border-radius-md);overflow:hidden;height:24px;margin-bottom:6px}
+.status-seg{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#fff;transition:all .2s}
+.jenis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:20px}
+.jenis-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;display:flex;align-items:center;gap:10px}
+.jenis-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.jenis-count{font-size:18px;font-weight:500;color:#006400}
+.jenis-name{font-size:11px;color:var(--color-text-secondary);line-height:1.3}
+</style>
+
+<div class="umb-header">
+  <div class="umb-logo"><span>UMB</span></div>
+  <div>
+    <h1>Infografis Kerja Sama Universitas Mercu Buana</h1>
+    <p>TA 2020/2021 s.d. 2025/2026 — Data Sheet 1 (Ringkasan), Sheet 2 (PT), Sheet 3 (Non-PT)</p>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="showTab('ringkasan')"><i class="ti ti-chart-bar" aria-hidden="true"></i> Ringkasan</button>
+  <button class="tab" onclick="showTab('dokumen')"><i class="ti ti-file" aria-hidden="true"></i> Dokumen MoU/MoA</button>
+  <button class="tab" onclick="showTab('mitra-pt')"><i class="ti ti-school" aria-hidden="true"></i> Mitra PT</button>
+  <button class="tab" onclick="showTab('mitra-nonpt')"><i class="ti ti-building" aria-hidden="true"></i> Mitra Non-PT</button>
+</div>
+
+<div id="tab-ringkasan" class="panel active">
+  <div class="metric-grid">
+    <div class="metric-card"><div class="metric-label">Total Dokumen KDN PT</div><div class="metric-val">1.925</div><div class="metric-sub">MoU + MoA</div></div>
+    <div class="metric-card"><div class="metric-label">Total Dokumen KLN PT</div><div class="metric-val">386</div><div class="metric-sub">MoU + MoA</div></div>
+    <div class="metric-card"><div class="metric-label">Total Dokumen KDN Non-PT</div><div class="metric-val">1.983</div><div class="metric-sub">MoU + MoA</div></div>
+    <div class="metric-card"><div class="metric-label">Total Dokumen KLN Non-PT</div><div class="metric-val">38</div><div class="metric-sub">MoU + MoA</div></div>
+    <div class="metric-card"><div class="metric-label">Implementasi KDN</div><div class="metric-val">480</div><div class="metric-sub">PT + Non-PT</div></div>
+    <div class="metric-card"><div class="metric-label">Implementasi KLN</div><div class="metric-val">158</div><div class="metric-sub">PT + Non-PT</div></div>
+  </div>
+
+  <p class="section-title">Tren dokumen kerja sama dalam negeri per tahun akademik</p>
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#006400"></span>PT MoU</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1565c0"></span>PT MoA</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#2e7d32"></span>Non-PT MoU</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#0d47a1"></span>Non-PT MoA</span>
+  </div>
+  <div class="chart-wrap" style="height:260px"><canvas id="chartTren" role="img" aria-label="Tren dokumen kerja sama dalam negeri 2020-2026">Tren dokumen MoU dan MoA mitra PT dan Non-PT per tahun akademik.</canvas></div>
+
+  <p class="section-title">Implementasi bidang pendidikan per tahun akademik</p>
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#006400"></span>KDN Perguruan Tinggi</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1565c0"></span>KDN Non-PT</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#558b2f"></span>KLN Perguruan Tinggi</span>
+  </div>
+  <div class="chart-wrap" style="height:240px"><canvas id="chartImpl" role="img" aria-label="Implementasi bidang pendidikan per tahun akademik">Implementasi pendidikan KDN dan KLN dari 2020 hingga 2026.</canvas></div>
+</div>
+
+<div id="tab-dokumen" class="panel">
+  <div class="metric-grid">
+    <div class="metric-card"><div class="metric-label">MoU KDN (PT)</div><div class="metric-val">987</div><div class="metric-sub">6 tahun akademik</div></div>
+    <div class="metric-card"><div class="metric-label">MoA KDN (PT)</div><div class="metric-val">938</div><div class="metric-sub">6 tahun akademik</div></div>
+    <div class="metric-card"><div class="metric-label">MoU KDN (Non-PT)</div><div class="metric-val">921</div><div class="metric-sub">6 tahun akademik</div></div>
+    <div class="metric-card"><div class="metric-label">MoA KDN (Non-PT)</div><div class="metric-val">1.062</div><div class="metric-sub">6 tahun akademik</div></div>
+  </div>
+
+  <p class="section-title">Perbandingan MoU vs MoA — Kerja Sama Dalam Negeri</p>
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#006400"></span>MoU PT</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1565c0"></span>MoA PT</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#558b2f"></span>MoU Non-PT</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#0d47a1"></span>MoA Non-PT</span>
+  </div>
+  <div class="chart-wrap" style="height:280px"><canvas id="chartDokKDN" role="img" aria-label="MoU vs MoA KDN per tahun">Perbandingan MoU dan MoA KDN mitra PT dan Non-PT per tahun akademik.</canvas></div>
+
+  <p class="section-title">Kerja Sama Luar Negeri — MoU & MoA</p>
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#006400"></span>MoU PT</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1565c0"></span>MoA PT</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#558b2f"></span>MoU Non-PT</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#0d47a1"></span>MoA Non-PT</span>
+  </div>
+  <div class="chart-wrap" style="height:280px"><canvas id="chartDokKLN" role="img" aria-label="MoU vs MoA KLN per tahun">Perbandingan MoU dan MoA KLN mitra PT dan Non-PT per tahun akademik.</canvas></div>
+</div>
+
+<div id="tab-mitra-pt" class="panel">
+  <div class="metric-grid">
+    <div class="metric-card"><div class="metric-label">Total Mitra PT</div><div class="metric-val">721</div><div class="metric-sub">Sheet 2</div></div>
+    <div class="metric-card"><div class="metric-label">PT Aktif</div><div class="metric-val">299</div><div class="metric-sub">Aktif + Hampir Kadaluarsa</div></div>
+    <div class="metric-card"><div class="metric-label">KDN</div><div class="metric-val">595</div><div class="metric-sub">Dalam Negeri</div></div>
+    <div class="metric-card"><div class="metric-label">KLN</div><div class="metric-val">126</div><div class="metric-sub">Luar Negeri</div></div>
+  </div>
+
+  <p class="section-title">Status mitra perguruan tinggi</p>
+  <div class="status-bar" style="margin-bottom:8px">
+    <div class="status-seg" style="width:52.6%;background:#006400">Tidak Aktif 379</div>
+    <div class="status-seg" style="width:40.1%;background:#1565c0">Aktif 289</div>
+    <div class="status-seg" style="width:6.2%;background:#e65100">H.K. 45</div>
+    <div class="status-seg" style="width:1.4%;background:#2e7d32">10</div>
+  </div>
+  <div class="legend" style="margin-bottom:16px">
+    <span class="legend-item"><span class="legend-dot" style="background:#006400"></span>Tidak Aktif (379)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1565c0"></span>Aktif (289)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#e65100"></span>Hampir Kadaluarsa (45)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#2e7d32"></span>AKTIF (10)</span>
+  </div>
+
+  <p class="section-title">Area mitra perguruan tinggi</p>
+  <div class="chart-wrap" style="height:220px"><canvas id="chartAreaPT" role="img" aria-label="Distribusi area mitra PT">Distribusi area mitra PT: Nasional, Lokal, Luar Negeri.</canvas></div>
+
+  <p class="section-title">Top 5 mitra PT — Dalam Negeri</p>
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:16px">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px">Berdasarkan jumlah dokumen kerja sama (MoU + MoA)</div>
+    <div class="top5-item"><span class="top5-rank">1.</span><span class="top5-name">Lembaga Penjamin Mutu Univ. Islam Nahdlatul Ulama Jepara</span><span class="top5-count">4 dok</span></div>
+    <div class="top5-item"><span class="top5-rank">2.</span><span class="top5-name">Universitas Mercu Buana Yogyakarta</span><span class="top5-count">3 dok</span></div>
+    <div class="top5-item"><span class="top5-rank">3.</span><span class="top5-name">Universitas Negeri Jakarta</span><span class="top5-count">3 dok</span></div>
+    <div class="top5-item"><span class="top5-rank">4.</span><span class="top5-name">Universitas Tarumanagara</span><span class="top5-count">3 dok</span></div>
+    <div class="top5-item"><span class="top5-rank">5.</span><span class="top5-name">Universitas Bakrie</span><span class="top5-count">3 dok</span></div>
+  </div>
+
+  <p class="section-title">Top 5 mitra PT — Luar Negeri</p>
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px">Berdasarkan jumlah dokumen kerja sama (MoU + MoA)</div>
+    <div class="top5-item"><span class="top5-rank">1.</span><span class="top5-name">Universiti Malaysia Kelantan</span><span class="top5-count">4 dok</span></div>
+    <div class="top5-item"><span class="top5-rank">2.</span><span class="top5-name">Universiti Tun Hussein Onn Malaysia</span><span class="top5-count">4 dok</span></div>
+    <div class="top5-item"><span class="top5-rank">3.</span><span class="top5-name">Multimedia University</span><span class="top5-count">4 dok</span></div>
+    <div class="top5-item"><span class="top5-rank">4.</span><span class="top5-name">Universiti Sains Malaysia</span><span class="top5-count">4 dok</span></div>
+    <div class="top5-item"><span class="top5-rank">5.</span><span class="top5-name">Dong Nai Technology University</span><span class="top5-count">3 dok</span></div>
+  </div>
+</div>
+
+<div id="tab-mitra-nonpt" class="panel">
+  <div class="metric-grid">
+    <div class="metric-card"><div class="metric-label">Total Mitra Non-PT</div><div class="metric-val">750</div><div class="metric-sub">Sheet 3</div></div>
+    <div class="metric-card"><div class="metric-label">Non-PT Aktif</div><div class="metric-val">313</div><div class="metric-sub">Aktif + AKTIF</div></div>
+    <div class="metric-card"><div class="metric-label">Industri/Perusahaan</div><div class="metric-val">345</div><div class="metric-sub">Terbanyak</div></div>
+    <div class="metric-card"><div class="metric-label">Jenis Mitra</div><div class="metric-val">7</div><div class="metric-sub">Kategori</div></div>
+  </div>
+
+  <p class="section-title">Jumlah mitra berdasarkan jenis mitra (Non-PT)</p>
+  <div class="jenis-grid">
+    <div class="jenis-card">
+      <div class="jenis-icon" style="background:#e8f5e9"><i class="ti ti-building-factory-2" style="font-size:18px;color:#006400" aria-hidden="true"></i></div>
+      <div><div class="jenis-count">345</div><div class="jenis-name">Industri / Perusahaan</div></div>
+    </div>
+    <div class="jenis-card">
+      <div class="jenis-icon" style="background:#e3f2fd"><i class="ti ti-building-government" style="font-size:18px;color:#1565c0" aria-hidden="true"></i></div>
+      <div><div class="jenis-count">150</div><div class="jenis-name">Instansi Pemerintah</div></div>
+    </div>
+    <div class="jenis-card">
+      <div class="jenis-icon" style="background:#e8f5e9"><i class="ti ti-users" style="font-size:18px;color:#2e7d32" aria-hidden="true"></i></div>
+      <div><div class="jenis-count">144</div><div class="jenis-name">LSM / Organisasi</div></div>
+    </div>
+    <div class="jenis-card">
+      <div class="jenis-icon" style="background:#e3f2fd"><i class="ti ti-school" style="font-size:18px;color:#0d47a1" aria-hidden="true"></i></div>
+      <div><div class="jenis-count">66</div><div class="jenis-name">Institusi Pendidikan Non-PT</div></div>
+    </div>
+    <div class="jenis-card">
+      <div class="jenis-icon" style="background:#f1f8e9"><i class="ti ti-heart" style="font-size:18px;color:#558b2f" aria-hidden="true"></i></div>
+      <div><div class="jenis-count">35</div><div class="jenis-name">Yayasan</div></div>
+    </div>
+    <div class="jenis-card">
+      <div class="jenis-icon" style="background:#e3f2fd"><i class="ti ti-building-hospital" style="font-size:18px;color:#1565c0" aria-hidden="true"></i></div>
+      <div><div class="jenis-count">9</div><div class="jenis-name">Rumah Sakit</div></div>
+    </div>
+    <div class="jenis-card">
+      <div class="jenis-icon" style="background:#e8f5e9"><i class="ti ti-palette" style="font-size:18px;color:#006400" aria-hidden="true"></i></div>
+      <div><div class="jenis-count">1</div><div class="jenis-name">Pusat Kebudayaan</div></div>
+    </div>
+  </div>
+
+  <div class="chart-wrap" style="height:260px"><canvas id="chartJenisPie" role="img" aria-label="Diagram distribusi jenis mitra Non-PT">Distribusi jenis mitra Non-PT.</canvas></div>
+
+  <p class="section-title">Top 5 mitra per jenis mitra (Non-PT)</p>
+  <div class="top5-grid">
+    <div class="top5-card">
+      <div class="top5-card-title"><i class="ti ti-building-factory-2" aria-hidden="true"></i> Industri/Perusahaan</div>
+      <div class="top5-item"><span class="top5-rank">1.</span><span class="top5-name">PT Pustek E&T</span><span class="top5-count">4</span></div>
+      <div class="top5-item"><span class="top5-rank">2.</span><span class="top5-name">PT Bursa Efek Indonesia</span><span class="top5-count">3</span></div>
+      <div class="top5-item"><span class="top5-rank">3.</span><span class="top5-name">PT Tangkas Cipta Optimal</span><span class="top5-count">3</span></div>
+      <div class="top5-item"><span class="top5-rank">4.</span><span class="top5-name">PT LSP Teknik & Manajemen Industri</span><span class="top5-count">3</span></div>
+      <div class="top5-item"><span class="top5-rank">5.</span><span class="top5-name">PT Milenia Sistem Konsultan</span><span class="top5-count">3</span></div>
+    </div>
+    <div class="top5-card">
+      <div class="top5-card-title"><i class="ti ti-building-government" aria-hidden="true"></i> Instansi Pemerintah</div>
+      <div class="top5-item"><span class="top5-rank">1.</span><span class="top5-name">Pusat Riset Teknologi Pengujian — BRIN</span><span class="top5-count">4</span></div>
+      <div class="top5-item"><span class="top5-rank">2.</span><span class="top5-name">Pusat Riset Ekonomi Perilaku — BRIN</span><span class="top5-count">4</span></div>
+      <div class="top5-item"><span class="top5-rank">3.</span><span class="top5-name">Pemerintah Kabupaten Lebak</span><span class="top5-count">3</span></div>
+      <div class="top5-item"><span class="top5-rank">4.</span><span class="top5-name">Kelurahan Meruya Utara</span><span class="top5-count">3</span></div>
+      <div class="top5-item"><span class="top5-rank">5.</span><span class="top5-name">Kelurahan Kembangan Selatan</span><span class="top5-count">3</span></div>
+    </div>
+    <div class="top5-card">
+      <div class="top5-card-title"><i class="ti ti-users" aria-hidden="true"></i> LSM / Organisasi</div>
+      <div class="top5-item"><span class="top5-rank">1.</span><span class="top5-name">Himpunan Psikologi Indonesia (HIMPSI)</span><span class="top5-count">3</span></div>
+      <div class="top5-item"><span class="top5-rank">2.</span><span class="top5-name">Ikatan Akuntan Indonesia KAPd</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">3.</span><span class="top5-name">IVENDO</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">4.</span><span class="top5-name">Himpunan Desainer Interior Indonesia (HDII)</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">5.</span><span class="top5-name">IAI Wilayah DKI Jakarta</span><span class="top5-count">2</span></div>
+    </div>
+    <div class="top5-card">
+      <div class="top5-card-title"><i class="ti ti-school" aria-hidden="true"></i> Pendidikan Non-PT</div>
+      <div class="top5-item"><span class="top5-rank">1.</span><span class="top5-name">SMKN 9 Jakarta</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">2.</span><span class="top5-name">SMK Negeri 25 Jakarta</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">3.</span><span class="top5-name">SMKS YMIK Jakarta</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">4.</span><span class="top5-name">SMA Negeri 7 Bekasi</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">5.</span><span class="top5-name">SMP Negeri 215 Jakarta</span><span class="top5-count">2</span></div>
+    </div>
+    <div class="top5-card">
+      <div class="top5-card-title"><i class="ti ti-heart" aria-hidden="true"></i> Yayasan</div>
+      <div class="top5-item"><span class="top5-rank">1.</span><span class="top5-name">Yayasan Cahaya Anak Negeri Indonesia</span><span class="top5-count">3</span></div>
+      <div class="top5-item"><span class="top5-rank">2.</span><span class="top5-name">Yayasan Lentera Anak</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">3.</span><span class="top5-name">Yayasan Hana Kasih</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">4.</span><span class="top5-name">Yayasan Ekologi Sahul Lestari</span><span class="top5-count">2</span></div>
+      <div class="top5-item"><span class="top5-rank">5.</span><span class="top5-name">Yayasan Pendidikan Al-Husna</span><span class="top5-count">2</span></div>
+    </div>
+    <div class="top5-card">
+      <div class="top5-card-title"><i class="ti ti-building-hospital" aria-hidden="true"></i> Rumah Sakit</div>
+      <div class="top5-item"><span class="top5-rank">1.</span><span class="top5-name">RS Bhayangkara TK.I R. Said Sukanto</span><span class="top5-count">1</span></div>
+      <div class="top5-item"><span class="top5-rank">2.</span><span class="top5-name">RS Ketergantungan Obat Jakarta</span><span class="top5-count">1</span></div>
+      <div class="top5-item"><span class="top5-rank">3.</span><span class="top5-name">RS Khusus Daerah Duren Sawit DKI</span><span class="top5-count">1</span></div>
+      <div class="top5-item"><span class="top5-rank">4.</span><span class="top5-name">RS Pusat Otak Nasional Prof. Mahar Mardjono</span><span class="top5-count">1</span></div>
+      <div class="top5-item"><span class="top5-rank">5.</span><span class="top5-name">RS Jiwa Dr. Soeharto Heerdjan Jakarta</span><span class="top5-count">1</span></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+const years=['2020/2021','2021/2022','2022/2023','2023/2024','2024/2025','2025/2026'];
+const opts=(title)=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:false}},scales:{x:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{size:11}}},y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{size:11}}}}});
+
+new Chart(document.getElementById('chartTren'),{
+  type:'line',
+  data:{labels:years,datasets:[
+    {label:'PT MoU',data:[173,178,170,162,148,156],borderColor:'#006400',backgroundColor:'rgba(0,100,0,0.08)',borderWidth:2,pointRadius:4,tension:0.3},
+    {label:'PT MoA',data:[86,113,149,205,202,183],borderColor:'#1565c0',backgroundColor:'rgba(21,101,192,0.08)',borderWidth:2,pointRadius:4,tension:0.3,borderDash:[4,2]},
+    {label:'Non-PT MoU',data:[106,132,172,169,164,178],borderColor:'#2e7d32',backgroundColor:'rgba(46,125,50,0.06)',borderWidth:2,pointRadius:4,tension:0.3},
+    {label:'Non-PT MoA',data:[100,108,149,188,265,252],borderColor:'#0d47a1',backgroundColor:'rgba(13,71,161,0.06)',borderWidth:2,pointRadius:4,tension:0.3,borderDash:[4,2]}
+  ]},
+  options:opts()
+});
+
+new Chart(document.getElementById('chartImpl'),{
+  type:'bar',
+  data:{labels:years,datasets:[
+    {label:'KDN PT',data:[44,44,14,80,51,13],backgroundColor:'#006400'},
+    {label:'KDN Non-PT',data:[10,11,8,28,97,80],backgroundColor:'#1565c0'},
+    {label:'KLN PT',data:[0,0,5,54,70,27],backgroundColor:'#558b2f'}
+  ]},
+  options:{...opts(),scales:{x:{stacked:false,ticks:{font:{size:11}}},y:{stacked:false,ticks:{font:{size:11}}}}}
+});
+
+new Chart(document.getElementById('chartDokKDN'),{
+  type:'bar',
+  data:{labels:years,datasets:[
+    {label:'PT MoU',data:[173,178,170,162,148,156],backgroundColor:'#006400'},
+    {label:'PT MoA',data:[86,113,149,205,202,183],backgroundColor:'#1565c0'},
+    {label:'Non-PT MoU',data:[106,132,172,169,164,178],backgroundColor:'#558b2f'},
+    {label:'Non-PT MoA',data:[100,108,149,188,265,252],backgroundColor:'#0d47a1'}
+  ]},
+  options:opts()
+});
+
+new Chart(document.getElementById('chartDokKLN'),{
+  type:'bar',
+  data:{labels:years,datasets:[
+    {label:'PT MoU',data:[39,34,36,32,45,37],backgroundColor:'#006400'},
+    {label:'PT MoA',data:[17,0,24,25,30,29],backgroundColor:'#1565c0'},
+    {label:'Non-PT MoU',data:[3,0,0,5,8,11],backgroundColor:'#558b2f'},
+    {label:'Non-PT MoA',data:[0,0,0,4,1,6],backgroundColor:'#0d47a1'}
+  ]},
+  options:opts()
+});
+
+new Chart(document.getElementById('chartAreaPT'),{
+  type:'bar',
+  data:{labels:['Nasional','Lokal','Luar Negeri'],datasets:[{label:'Jumlah',data:[347,207,167],backgroundColor:['#006400','#1565c0','#2e7d32']}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:12}}},y:{ticks:{font:{size:11}}}}}
+});
+
+new Chart(document.getElementById('chartJenisPie'),{
+  type:'doughnut',
+  data:{
+    labels:['Industri/Perusahaan','Instansi Pemerintah','LSM/Organisasi','Inst. Pend. Non-PT','Yayasan','Rumah Sakit','Pusat Kebudayaan'],
+    datasets:[{data:[345,150,144,66,35,9,1],backgroundColor:['#006400','#1565c0','#2e7d32','#0d47a1','#388e3c','#1976d2','#43a047'],borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11},padding:12}}}}
+});
+</script>
